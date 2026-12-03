@@ -1,0 +1,26 @@
+﻿GENX LEADERSHIP ACADEMY
+MODULE 1: NETWORK AND PORT CONFIGURATION
+Date: 2026-12-03
+
+COMPOSE CONFIGURATION RESULTS
+
+Service       Host Ports    Networks
+pgvector      None          ai_net, internal_ops_net
+grafana       None          metrics_net, internal_ops_net
+prometheus    None          metrics_net
+loki          None          metrics_net
+
+NETWORK ISOLATION
+metrics_net: internal=true
+Prometheus: metrics_net only
+Loki: metrics_net only
+Grafana: metrics_net and internal_ops_net
+PostgreSQL: no host-published ports
+
+RESULT
+PASS: Effective merged Compose configuration contains no host-published ports for the four inspected services.
+PASS: Prometheus and Loki are configured exclusively on the isolated metrics network.
+PASS: Grafana bridges the monitoring and internal operations networks.
+
+SCOPE
+These results are based on merged Compose configuration inspection. Runtime network attachment and published-port inspection remain outstanding.

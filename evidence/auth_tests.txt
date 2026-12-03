@@ -1,0 +1,39 @@
+﻿GENX LEADERSHIP ACADEMY
+MODULE 1: NGINX ROUTE AUTHENTICATION TESTS
+Test date: 2026-12-03
+Target: http://127.0.0.1:8080
+Proxy: nginx/1.27.5
+
+1. PUBLIC WEBHOOK
+Request: POST /webhook/test
+Authentication header: None
+Actual result: HTTP 200 OK
+Response: {"webhook":"accepted"}
+Status: PASS
+
+2. PUBLIC FORM
+Request: POST /form/test
+Authentication header: None
+Actual result: HTTP 200 OK
+Response: {"webhook":"accepted"}
+Status: PASS
+
+3. PROTECTED APPLICATION ROOT
+Request: GET /
+Authentication header: None
+Actual result: HTTP 302 Moved Temporarily
+Location: http://auth.genx.local/login
+Status: PASS
+
+4. PROTECTED REST ENDPOINT
+Request: GET /rest/
+Authentication header: None
+Actual result: HTTP 302 Moved Temporarily
+Location: http://auth.genx.local/login
+Status: PASS
+
+SUMMARY
+All four route tests returned their expected HTTP status codes.
+
+LIMITATION
+These tests verify Nginx route behavior. The current configuration checks for the presence of an X-Authentik-User header. It does not independently validate an authenticated session or prove end-to-end OIDC integration.
