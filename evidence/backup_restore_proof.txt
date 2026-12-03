@@ -1,0 +1,36 @@
+GENX LEADERSHIP ACADEMY
+MODULE 3: BACKUP AND RESTORE VERIFICATION
+Date: 2026-12-03 15:26:59
+
+POSTGRESQL BACKUP
+- Custom-format database dump created successfully.
+- PostgreSQL globals backup created successfully.
+- pg_restore --list confirmed the archive contents.
+- SHA-256 checksums generated and verified.
+
+POSTGRESQL RESTORE
+- Restored into isolated container: pgvector-restore-test.
+- Separate volume: genx_restore_pgdata.
+- Restore completed without errors.
+- Both backup_restore_test records were recovered.
+- Vector extension was recovered.
+- Original PostgreSQL container and volume were preserved.
+
+N8N MOCK DATA RESTORE
+- n8n_data.zip extracted successfully.
+- credentials.enc restored with its original contents.
+- Restored mock credential matched the separately preserved key.
+
+IMPORTANT LIMITATIONS
+- The n8n service is a Python mock, not a production n8n installation.
+- The credential check verifies a matching key prefix, not actual encryption or decryption.
+- The backup is stored on the same Windows host, not independent off-host storage.
+- The PostgreSQL globals backup was created but has not been imported into the isolated restore database.
+
+RESULT
+PASS: PostgreSQL backup archive validation.
+PASS: PostgreSQL isolated restore and record verification.
+PASS: pgvector extension restore.
+PASS: n8n mock file restore and key-prefix check.
+PASS: SHA-256 integrity verification.
+LIMITATION: Independent off-host backup storage remains outstanding.
