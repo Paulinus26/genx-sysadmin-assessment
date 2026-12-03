@@ -2,6 +2,7 @@ services:
   pgvector:
     image: pgvector/pgvector:0.8.6-pg16
     container_name: pgvector
+    mem_limit: 512m
     restart: unless-stopped
     environment:
       POSTGRES_USER: genx
@@ -16,6 +17,7 @@ services:
   n8n-mock:
     image: python:3.12-slim
     container_name: n8n-mock
+    mem_limit: 256m
     restart: unless-stopped
     environment:
       N8N_ENCRYPTION_KEY: "genx-lab-secret-key-2026"
@@ -72,6 +74,7 @@ services:
   n8n-payload-worker:
     image: python:3.12-slim
     container_name: n8n-payload-worker
+    mem_limit: 256m
     command:
       - python3
       - -u

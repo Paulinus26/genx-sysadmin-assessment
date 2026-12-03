@@ -1,0 +1,52 @@
+GENX LEADERSHIP ACADEMY
+MODULE 2: RESOURCE LIMITS AND CONTAINER INSPECTION
+Date: 2026-12-03
+
+RUNTIME MEMORY LIMITS VERIFIED
+
+Service              Memory Limit
+pgvector             512 MiB
+n8n-mock             256 MiB
+n8n-payload-worker   256 MiB
+authentik-mock       128 MiB
+edge-proxy           64 MiB
+
+CONTAINER INSPECTION
+
+n8n-payload-worker:
+Status: exited
+Exit code: 1
+OOMKilled: false
+Memory limit: 256 MiB
+
+pgvector:
+Status: running
+Exit code: 0
+OOMKilled: false
+
+edge-proxy:
+Status: running
+Exit code: 0
+OOMKilled: false
+
+INCIDENT LOG REVIEW
+
+The worker output reports a serialization error involving a payload of 115343360 bytes, followed by a simulated 300-second timeout.
+
+The serialization error is the reported primary failure. The timeout is a subsequent symptom in the simulated worker sequence.
+
+IMPORTANT LIMITATIONS
+
+The worker is a Python simulation. It prints predefined error messages and timestamps. It does not perform the actual JSON serialization that would generate the reported RangeError, nor does it implement a real task timeout.
+
+The timestamps in the worker output are simulated and should not be treated as actual Docker event timestamps.
+
+Memory limits for Grafana, Prometheus and Loki are configured in Compose, but their runtime memory limits have not yet been independently verified.
+
+VALIDATION
+
+Combined Compose configuration validation completed successfully.
+
+Prometheus rule validation: SUCCESS
+Prometheus rule test: SUCCESS
+

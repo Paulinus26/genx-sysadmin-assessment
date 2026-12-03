@@ -2,6 +2,7 @@ services:
   authentik-mock:
     image: python:3.12-slim
     container_name: authentik-mock
+    mem_limit: 128m
     restart: unless-stopped
     command:
       - python3
@@ -66,6 +67,7 @@ services:
   edge-proxy:
     image: nginx:1.27-alpine
     container_name: edge-proxy
+    mem_limit: 64m
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:80"
