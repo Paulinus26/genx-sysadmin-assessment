@@ -1,0 +1,21 @@
+﻿rule_files:
+  - alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'up{job="prometheus",instance="localhost:9090"}'
+        values: '1 0 0'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: PrometheusTargetDown
+        exp_alerts:
+          - exp_labels:
+              job: prometheus
+              instance: localhost:9090
+              severity: critical
+            exp_annotations:
+              summary: "Prometheus scrape target is down"
+              description: "Target localhost:9090 in job prometheus has been unavailable for more than one minute."

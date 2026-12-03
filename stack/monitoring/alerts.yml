@@ -1,12 +1,11 @@
-groups:
-  - name: genx_service_health
+﻿groups:
+  - name: service-health
     rules:
-      # FLAW: Triggers false alerts when Prometheus scrape itself fails or series is missing,
-      # and lacks proper labels/annotations. Fix and test with promtool.
-      - alert: TargetDown
-        expr: probe_success == 0
+      - alert: PrometheusTargetDown
+        expr: up == 0
         for: 1m
         labels:
-          severity: warning
+          severity: critical
         annotations:
-          summary: "Target down"
+          summary: "Prometheus scrape target is down"
+          description: "Target {{ $labels.instance }} in job {{ $labels.job }} has been unavailable for more than one minute."

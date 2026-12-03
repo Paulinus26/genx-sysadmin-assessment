@@ -1,0 +1,12 @@
+﻿GENX LEADERSHIP ACADEMY
+MODULE 2: PROMETHEUS ALERT VALIDATION
+Date: 2026-12-03
+
+COMMAND: promtool check rules alerts.yml
+RESULT: SUCCESS
+DETAIL: 1 rules found
+
+COMMAND: promtool test rules alerts_test.yml
+RESULT: SUCCESS
+
+The Prometheus alert rule syntax and its unit test both passed.
