@@ -1,0 +1,12 @@
+groups:
+  - name: genx_service_health
+    rules:
+      # FLAW: Triggers false alerts when Prometheus scrape itself fails or series is missing,
+      # and lacks proper labels/annotations. Fix and test with promtool.
+      - alert: TargetDown
+        expr: probe_success == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Target down"
